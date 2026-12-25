@@ -35,8 +35,8 @@ footer{text-align:center;color:#09285b;font-size:16px;font-weight:bold;padding:2
 </main>
 <nav class="bottomnav" aria-label="التنقل الرئيسي"><a class="active" href="#home"><span class="ico">⌂</span>الرئيسية</a></nav><div class="drawer-backdrop" id="drawerBackdrop"><aside class="side-drawer" role="dialog" aria-modal="true" aria-label="القائمة"><div class="drawer-head"><strong>القائمة الرئيسية</strong><button class="drawer-close" id="closeMenu" type="button" aria-label="إغلاق">×</button></div><p class="drawer-intro">تم تصميم هذا التطبيق لتلبية حاجات الناس لمعرفة الصيدلية المناوبة وسهولة الوصول إليها.</p><div class="drawer-section">للمساعدة والدعم، لا تتردد في الاتصال معنا:</div><a class="drawer-contact" href="tel:+963991936353">+963991936353</a><div class="drawer-actions"><button class="intro-btn install" id="installApp" type="button">⬇ تحميل التطبيق</button><a class="intro-btn whatsapp" id="whatsappShare" href="#" target="_blank" rel="noopener">● مشاركة التطبيق عبر واتساب</a></div></aside></div>
 <script>
-const SUPABASE_URL="https://okffadfszrsbxhtevsln.supabase.co";
-const SUPABASE_KEY="sb_publishable_9dIG9P1q4ns-Kt4axjD5sw_Bu4bJ9LX";
+const SUPABASE_URL="https://xjrwhysxzodurffrmmxs.supabase.co";
+const SUPABASE_KEY="sb_publishable_id0exJgcYb3TBd9jYtYCGQ_N4sGbMz_";
 function getVisitorId(){const key="pharmacy_directory_visitor_id";try{let id=localStorage.getItem(key);if(!id){id=(crypto&&crypto.randomUUID)?crypto.randomUUID():"xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx".replace(/[xy]/g,c=>{const r=Math.random()*16|0;return(c==="x"?r:(r&3|8)).toString(16);});localStorage.setItem(key,id);}return id;}catch(e){return null;}}
 const visitorId=getVisitorId();
 async function trackVisit(){if(!visitorId)return;try{await fetch(SUPABASE_URL+"/rest/v1/rpc/track_public_visit",{method:"POST",headers:{"apikey":SUPABASE_KEY,"Authorization":"Bearer "+SUPABASE_KEY,"Content-Type":"application/json"},body:JSON.stringify({p_visitor_id:visitorId}),keepalive:true});}catch(e){console.warn("Visit tracking unavailable",e);}}
