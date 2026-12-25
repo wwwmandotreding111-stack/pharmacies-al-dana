@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#061b43"><title>بوابة أصحاب الصيدليات | الدانا</title>
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:linear-gradient(145deg,#061b43,#eaf1fc 72%);font-family:Tahoma,Arial,sans-serif;color:#102448;display:grid;place-items:center;padding:18px}.card{width:min(100%,440px);background:#fff;border:1px solid #e6d39b;border-radius:22px;padding:24px;box-shadow:0 18px 55px #061b4330}.logo{width:52px;height:52px;border-radius:16px;background:#061b43;color:#f4c95e;display:grid;place-items:center;font-size:26px;margin-bottom:16px}h1{font-size:21px;margin:0 0 8px;color:#061b43}p{font-size:13px;line-height:1.9;color:#69768b;margin:0 0 18px}label{display:block;font-size:12px;margin:14px 0 7px}input,select,button{width:100%;font:inherit;border-radius:12px;padding:14px;border:1px solid #dce3ef;background:#fff}input{text-align:center;font-size:22px;letter-spacing:5px}select{font-size:15px}button{margin-top:18px;border:0;background:linear-gradient(135deg,#f0d99e,#d3ae62);font-weight:bold;color:#142545;cursor:pointer}button:disabled{opacity:.6}#message{margin-top:14px;font-size:13px;line-height:1.8;min-height:22px}.back{display:block;text-align:center;color:#87682f;text-decoration:none;font-size:12px;margin-top:17px}
+</style></head>
+<body><main class="card"><div class="logo">✚</div><h1>بوابة أصحاب صيدليات الدانا</h1><p>أدخل رمز الصيدلية المكوّن من 8 أرقام، ثم اختر الحالة الحالية. سيتم تحديث حالة صيدليتك فقط في الدليل.</p>
+<form id="ownerForm"><label for="code">رمز الصيدلية</label><input id="code" inputmode="numeric" autocomplete="one-time-code" maxlength="8" minlength="8" pattern="[0-9]{8}" placeholder="••••••••" required><label for="status">حالة الصيدلية</label><select id="status" required><option value="open">مفتوحة</option><option value="closed">مغلقة</option><option value="on_duty">مناوبة</option></select><button id="save" type="submit">حفظ الحالة</button><div id="message" role="status"></div></form><a class="back" href="/">العودة إلى دليل الصيدليات</a></main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script>
+const db=window.supabase.createClient("https://xjrwhysxzodurffrmmxs.supabase.co","sb_publishable_id0exJgcYb3TBd9jYtYCGQ_N4sGbMz_");
+const form=document.getElementById("ownerForm"),code=document.getElementById("code"),status=document.getElementById("status"),save=document.getElementById("save"),message=document.getElementById("message");
+code.addEventListener("input",()=>{code.value=code.value.replace(/\\D/g,"").slice(0,8);});
+form.addEventListener("submit",async e=>{e.preventDefault();if(!/^\\d{8}$/.test(code.value)){message.textContent="تأكد من إدخال الرمز كاملاً.";return;}save.disabled=true;save.textContent="جارٍ تحديث الحالة...";message.textContent="";try{const {data,error}=await db.rpc("update_pharmacy_status_by_code",{p_code:code.value,p_status:status.value});if(error)throw error;message.textContent=data||"تم تحديث الحالة بنجاح.";form.reset();}catch(err){message.textContent=err.message==="Failed to fetch"?"تعذّر الاتصال. تحقق من الإنترنت وحاول مجدداً.":err.message;}finally{save.disabled=false;save.textContent="حفظ الحالة";}});
+</script></body></html>
